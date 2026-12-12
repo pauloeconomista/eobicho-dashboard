@@ -15,9 +15,15 @@ periodExpenses = rawExpenses.filter(keep);
 expenses = periodExpenses.filter(row => paidAmount(row) !== 0);render()}
 async function refresh(){const api=localStorage.getItem('eb_dashboard_api')||DEFAULT_API;$('refreshIcon').classList.add('spin');try{const b=await jsonp(api,'app');if(!b.success||!Array.isArray(b.sales)||!Array.isArray(b.expenses))throw Error(b.message||'Resposta incompleta');config = b.config || {};
 rawSales = b.sales.filter(active);
-rawExpenses = b.expenses.filter(active);
+rawExpenses = b.expenses.filter(active).map(normalizeExpenseCategory);
 localStorage.setItem('eb_dashboard_api',api);$('status').classList.remove('error');$('status').innerHTML=`<span>●</span><strong>Dados sincronizados</strong><span>Última atualização: ${new Date().toLocaleString('pt-BR')}</span>`;filterData()}catch(e){$('status').classList.add('error');$('status').innerHTML=`<span>!</span><strong>Falha na sincronização: ${e.message}</strong><span>Confira o Apps Script</span>`}finally{$('refreshIcon').classList.remove('spin')}}
 function typeOf(e){const raw=[e.tipo,e.tipoMovimento,e.categoria,e.descricao].filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();if(raw.includes('RETIRADA'))return 'RETIRADA';if(raw.includes('PRO-LABORE')||raw.includes('PRO LABORE')||raw.includes('PROLABORE'))return 'PRÓ-LABORE';return 'DESPESA'}
+function normalizeExpenseCategory(row) {
+  return String(row.categoria ?? '').trim().toLowerCase() === 'manutenção'
+    ? { ...row, categoria: 'Gasolina' }
+    : row;
+}
+
 function active(row) {
   return ![row.statusRegistro, row.status].some(value =>
     String(value || '').trim().toLowerCase() === 'cancelado');
