@@ -1,6 +1,15 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>É o Bicho! · Gestão 3.0</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f5f2;color:#252120;font:14px/1.45 system-ui;font-variant-numeric:tabular-nums}aside{position:fixed;width:226px;inset:0 auto 0 0;background:#a91419;color:white;padding:24px 14px;overflow:auto}aside strong{font-size:22px;letter-spacing:-1px}aside b{color:#ffd347}aside small{display:block;color:#ffe6dc;margin:18px 12px 7px;text-transform:uppercase;letter-spacing:1.4px}button,select,input{font:inherit;max-width:100%;min-width:0;border:1px solid #d8dfe1;border-radius:10px;padding:10px;background:white;color:inherit}button,select{cursor:pointer}button:hover{border-color:#c12c33}button.on,.main{background:#d12226;color:white;border-color:transparent;font-weight:650}nav button{display:block;background:none;border:0;text-align:left;color:#ffffff;width:100%;padding:9px 12px}nav button:hover{background:#890f14}nav .on{background:#fff1cb;color:#362e16}main{margin-left:226px;padding:28px clamp(16px,3vw,54px);max-width:1750px}header,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1px}h2{font-size:17px;margin-bottom:14px}p,small,label{color:#655d59}small{font-size:12px}header{margin-bottom:18px}.grid,.cards,.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.fields{grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));align-items:end}label input,label select{display:block;width:100%;margin-top:4px}article,.card{background:white;padding:20px;border:1px solid #e3e6e6;border-radius:16px;min-width:0;overflow-wrap:anywhere;box-shadow:0 3px 8px #a9141904}.card{display:grid;gap:6px;text-align:left;align-content:start}.card{border:1px solid #d1222680;background:white;color:#252120}.card:hover{border-color:#d12226}button.card:focus-visible{outline:2px solid #a91419;outline-offset:3px}.card strong{font-size:clamp(19px,1.65vw,29px);letter-spacing:-.8px}.neg{color:#bd2436}.ok{color:#08765e}.warn{background:#fff2d2;border-left:4px solid #efa923;padding:14px;border-radius:8px;margin:12px 0;color:#60471f}article+article{margin-top:14px}.grid article{margin:0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px;text-align:right}td,th{padding:12px 9px;border-bottom:1px solid #eaecec}th{background:#f6f8f8;color:#655d59}td:first-child,th:first-child{text-align:left}tr:hover{background:#fffaec}.bar{height:7px;background:#eef1f2;border-radius:6px;margin:5px 0 15px;overflow:hidden}.bar i{display:block;background:#148874;height:100%}.chart{display:flex;min-width:100%;gap:7px;padding:16px 0}.day{min-width:55px;flex:1;text-align:center}.plot{height:146px;position:relative;background:linear-gradient(transparent 49%,#c8bfbc 49%,#c8bfbc 50%,transparent 50%)}.plot i{position:absolute;width:22%;border-radius:3px}.day:hover{background:#fff3f1}footer{margin:18px 0;color:#655d59}#status{font-size:13px}#range[hidden]{display:none}#status.error{color:#ba2233}
+.trend{width:100%;height:200px;display:block;touch-action:pan-y;cursor:crosshair;margin:8px 0}
+.trend:focus-visible{outline:2px solid #a91419;outline-offset:3px}
+.legend,.trendValues{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+.legend span,.trendValues span{display:inline-flex;align-items:center;gap:6px}
+.legend i,.trendValues i{display:inline-block;width:10px;height:10px;background:var(--series);border-radius:50%}
+.trendValues{padding:9px 12px;background:#faf8f5;border-radius:10px}
+.trendValues span{font-weight:600}
+.trendValues span:nth-child(2){color:#086950}
+.trendValues span:nth-child(3){color:#b41e22}
 @media(max-width:1150px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){aside{position:static;width:auto;padding:12px}nav{display:flex;overflow:auto;gap:6px;margin-top:10px}nav small{display:none}nav button{white-space:nowrap;width:auto}main{margin:0;padding:15px}.grid{grid-template-columns:1fr}.card,article{padding:14px}.cards{gap:8px}.row{justify-content:flex-start}.card strong{font-size:18px}}
 @media print{aside,header button,form,.actions{display:none}main{margin:0;padding:0}.scroll{overflow:visible}article{break-inside:avoid}}
@@ -64,10 +73,66 @@ function bars(a,key,f=net){
 let groups=[...group(a,key)].map(([k,g])=>[k,sum(g,f)]).sort((a,b)=>b[1]-a[1]),total=sum(a,f)
 return groups.map(([k,v])=>'<div class="row"><span>'+esc(k)+'</span><b>'+money(v)+' · '+pct(v,total)+'</b></div><div class="bar"><i style="width:'+(total?100*v/total:0)+'%"></i></div>').join('')||'<p>Sem registros.</p>'
 }
-function plot(s,e){
-let a=[...group([...s,...e],x=>x.data)].sort(([a],[b])=>a.localeCompare(b)).map(([k,g])=>{let v=sum(g,x=>x.sale?net(x):0),p=sum(g,x=>x.sale?0:paid(x));return [k,v,p,v-p]})
+const series=['Vendas líquidas','Pagos','Diferença'],palette=['#10856c','#d12226','#322d2c']
+const legend='<div class="legend">'+series.map((t,i)=>'<span><i style="--series:'+palette[i]+'"></i>'+t+'</span>').join('')+'</div>'
+function dailyTotals(s,e){
+return [...group([...s,...e],x=>x.data)].sort(([a],[b])=>a.localeCompare(b)).map(([k,g])=>{let v=sum(g,x=>x.sale?net(x):0),p=sum(g,x=>x.sale?0:paid(x));return [k,v,p,v-p]})
+}
+function plot(a){
+if(!a.length)return '<p>Sem lançamentos neste período.</p>'
 let max=Math.max(1,...a.flatMap(x=>x.slice(1).map(Math.abs)))
-return '<p>🟢 Vendas líquidas　🔴 Pagos　⚫ Diferença</p><div class="scroll"><div class="chart">'+a.map(([k,...vals])=>'<div class="day" title="'+vals.map(money).join(' / ')+'"><div class="plot">'+vals.map((v,i)=>'<i style="background:'+['#10856c','#d12226','#322d2c'][i]+';left:'+(15+24*i)+'%;'+(v<0?'top':'bottom')+':50%;height:'+Math.abs(v)*49/max+'%"></i>').join('')+'</div><small>'+br(k).slice(0,5)+'</small></div>').join('')+'</div></div><p>Dias com registros · valores pela data do lançamento</p>'
+return legend+'<div class="scroll"><div class="chart">'+a.map(([k,...vals])=>'<div class="day" title="'+vals.map(money).join(' / ')+'"><div class="plot">'+vals.map((v,i)=>'<i style="background:'+palette[i]+';left:'+(15+24*i)+'%;'+(v<0?'top':'bottom')+':50%;height:'+Math.abs(v)*49/max+'%"></i>').join('')+'</div><small>'+esc(br(k).slice(0,5))+'</small></div>').join('')+'</div></div><p>Dias com registros · valores pela data do lançamento</p>'
+}
+let trendObserver
+function mountTrend(data){
+  const svg=$('trend')
+  if(!svg)return
+  const last=data.length-1,values=data.flatMap(r=>r.slice(1))
+  const low=Math.min(0,...values),high=Math.max(0,...values)
+  const raw=(high-low||1)/4,unit=10**Math.floor(Math.log10(raw))
+  const step=[1,2,2.5,5,10].find(i=>i*unit>=raw)*unit
+  const bottom=Math.floor(low/step),top=Math.ceil(high/step)||(bottom?0:4)
+  const y=v=>14+154*(top-v/step)/(top-bottom)
+  const tick=i=>(i*step).toLocaleString('pt-BR',{maximumFractionDigits:3})
+  const left=14+7*Math.max(tick(bottom).length,tick(top).length)
+  let index=last,width
+  const x=i=>left+width*(last?i/last:.5)
+  function select(i){
+    index=Math.max(0,Math.min(last,i))
+    const [day,...v]=data[index],px=x(index)
+    svg.querySelector('g').innerHTML='<path d="M'+px+' 8V170" stroke="#928884" stroke-dasharray="3 4"/>'+v.map((a,j)=>'<circle cx="'+px+'" cy="'+y(a)+'" r="4.5" fill="'+palette[j]+'" stroke="white" stroke-width="1.5"/>').join('')
+    svg.setAttribute('aria-valuenow',index+1)
+    svg.setAttribute('aria-valuetext',br(day)+' · '+v.map((a,j)=>series[j]+' '+money(a)).join(', '))
+    $('trendValues').innerHTML='<b>'+esc(br(day))+'</b>'+v.map((a,j)=>'<span>'+['Vendas','Pagos','Diferença'][j]+' '+money(a)+'</span>').join('')
+  }
+  function draw(){
+    width=Math.max(1,svg.clientWidth-left-22)
+    let html=''
+    for(let i=bottom;i<=top;i++){
+      const py=y(i*step)
+      html+='<path d="M'+left+' '+py+'h'+width+'" stroke="'+(i?'#e9e4e1':'#958c87')+'"/><text x="'+(left-8)+'" y="'+(py+4)+'" text-anchor="end">'+tick(i)+'</text>'
+    }
+    const count=Math.min(last,Math.max(1,Math.floor(width/60)))
+    for(let t=0;t<=count;t++){
+      const i=count?Math.round(t*last/count):0
+      html+='<text x="'+x(i)+'" y="190" text-anchor="middle">'+esc(br(data[i][0]).slice(0,5))+'</text>'
+    }
+    palette.forEach((color,j)=>{
+      const pts=data.map((r,i)=>[x(i),y(r[j+1])])
+      html+='<polyline fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linejoin="round" '+(j===2?'stroke-dasharray="6 4"':'')+' points="'+pts.join(' ')+'"/>'
+      if(width>last*16)html+=pts.map(([a,b])=>'<circle cx="'+a+'" cy="'+b+'" r="3" fill="'+color+'" stroke="white"/>').join('')
+    })
+    svg.innerHTML=html+'<g></g>'
+    select(index)
+  }
+  svg.onpointerdown=svg.onpointermove=e=>select(Math.round(last*(e.clientX-svg.getBoundingClientRect().left-left)/width))
+  svg.onkeydown=e=>{
+    const next={ArrowLeft:index-1,ArrowRight:index+1,ArrowDown:index-1,ArrowUp:index+1,Home:0,End:last}[e.key]
+    if(next!=null){e.preventDefault();select(next)}
+  }
+  draw()
+  trendObserver=new ResizeObserver(draw)
+  trendObserver.observe(svg)
 }
 const local=warn('Planejamento local • salvo apenas neste navegador e nesta origem. Faça backup em Configurações. Não altera a planilha.')
 function fields(schema,val={}){return Object.entries(schema).map(([k,s])=>{
@@ -142,6 +207,7 @@ function renderDre(sales,entries,start,end){
   return html
 }
 function render(){
+trendObserver?.disconnect()
 $('title').textContent=titles[page];document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.page===page))
 let out=$('content')
 if(page==='settings'){
@@ -163,17 +229,19 @@ let historical=$('period').value!=='all'&&before.length,change=historical?pct(re
 let html='<p>'+br(from)+' — '+br(to)+'</p>',detail=true
 list=[...s,...e]
 const salesCard=['Vendas líquidas',money(rev),change,'rev'],visitCard=['Atendimentos / vendas',v.length,'Ticket '+(v.length?money(ticket):'—'),'clients'],opCard=['Despesas operacionais',money(cost),'Pagas · sem retiradas','exp'],dueCard=['Em aberto hoje',money(sum(pending,due)),over.length+' vencidas · todo o histórico','cash']
-const summary=()=>box('Vendas e pagamentos',plot(s,e))
+let daily
 const owner=x=>type(x)==='Retirada do proprietário'
 if(page==='home'){
 let limit=n(cfg.withdrawLimit),reserve=n(cfg.reservePct)
-html+=cards(salesCard,visitCard,opCard,dueCard)+grid(summary(),box('Prioridades',[
+daily=dailyTotals(s,e)
+const trend=daily.length?legend+'<svg id="trend" class="trend" role="slider" tabindex="0" aria-label="Valores diários em reais" aria-valuemin="1" aria-valuemax="'+daily.length+'" fill="#655d59" font-size="12"></svg><div class="trendValues" id="trendValues"></div>':'<p>Sem lançamentos neste período.</p>'
+html+=cards(salesCard,visitCard,opCard,dueCard)+grid(box('Vendas e pagamentos',plot(daily)),box('Evolução diária em R$',trend))+box('Prioridades',[
 over.length?warn(over.length+' contas vencidas · '+money(sum(over,due))):'<p>Sem vencimentos em atraso registrados.</p>',
 rev<total?warn('Pagamentos superam as vendas líquidas em '+money(total-rev)):'',
 missing?warn(missing+' atendimentos com nota a revisar.'):'',
 limit&&used>limit?warn('Limite semanal excedido em '+money(used-limit)):'',
 goal?'<h3>Meta do mês atual · '+pct(monthRev,goal)+'</h3>'+money(monthRev)+' de '+money(goal)+'<div class="bar"><i style="width:'+Math.min(100,100*monthRev/goal)+'%"></i></div>':'<p>Defina a meta mensal no aplicativo.</p>',
-reserve?'<p>Meta de reserva '+reserve+'% · diferença sobre vendas no período '+pct(rev-total,rev)+'</p>':''].join('')))+cards(['Vendas menos pagamentos',money(rev-total),'Não é saldo bancário'],['Taxas de cartão',money(feesPaid),'Já deduzidas das vendas','rev'],['Retirada do proprietário',money(draw),total?pct(draw,total)+' das saídas pagas ('+money(total)+')':'Sem saídas pagas','owner'],['Pagamentos / vendas',pct(total,rev),'Inclui retiradas'])+grid(box('Vendas por serviço',bars(s,key)),box('Despesas operacionais',bars(op,category,paid)))
+reserve?'<p>Meta de reserva '+reserve+'% · diferença sobre vendas no período '+pct(rev-total,rev)+'</p>':''].join(''))+cards(['Vendas menos pagamentos',money(rev-total),'Não é saldo bancário'],['Taxas de cartão',money(feesPaid),'Já deduzidas das vendas','rev'],['Retirada do proprietário',money(draw),total?pct(draw,total)+' das saídas pagas ('+money(total)+')':'Sem saídas pagas','owner'],['Pagamentos / vendas',pct(total,rev),'Inclui retiradas'])+grid(box('Vendas por serviço',bars(s,key)),box('Despesas operacionais',bars(op,category,paid)))
 }else if(page==='rev'){
 list=s
 let gross=sum(s,x=>x.valorBruto),has=s.length&&s.every(x=>x.valorBruto!=null&&x.valorBruto!=='')
@@ -228,6 +296,7 @@ if(page==='ideas')html+=cards(['Experimentos',a.length],['Custo',money(sum(a,x=>
 html+=box('Cadastro local • todos os registros','Use referências sem dados pessoais. Use Editar para atualizar os registros.'+ledger(page,schemas[page]))
 }
 out.innerHTML=html+(detail?box('Lançamentos do período','<div class="row"><input id="search" placeholder="Buscar nos lançamentos" value="'+esc(query)+'"><button id="export">Exportar CSV</button></div><div id="results"></div>'):'')
+if(daily?.length)mountTrend(daily)
 if(detail){$('search').oninput=e=>{query=e.target.value;offset=0;showRows()};showRows();$('export').onclick=()=>download('\uFEFF'+[head.split('|'),...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(';')).join('\r\n'),'movimentos.csv')}
 }
 const head='Data|Tipo|Descrição|Tutor ou fornecedor|Pet|Categoria|Meio|Situação|Líquido ou pago|Aberto'
