@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>É o Bicho! · Gestão 3.0</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f5f2;color:#252120;font:14px/1.45 system-ui;font-variant-numeric:tabular-nums}aside{position:fixed;width:226px;inset:0 auto 0 0;background:#a91419;color:white;padding:24px 14px;overflow:auto}aside strong{font-size:22px;letter-spacing:-1px}aside b{color:#ffd347}aside small{display:block;color:#ffe6dc;margin:18px 12px 7px;text-transform:uppercase;letter-spacing:1.4px}button,select,input{font:inherit;max-width:100%;min-width:0;border:1px solid #d8dfe1;border-radius:10px;padding:10px;background:white;color:inherit}button,select{cursor:pointer}button:hover{border-color:#c12c33}button.on,.main{background:#d12226;color:white;border-color:transparent;font-weight:650}nav button{display:block;background:none;border:0;text-align:left;color:#ffffff;width:100%;padding:9px 12px}nav button:hover{background:#890f14}nav .on{background:#fff1cb;color:#362e16}main{margin-left:226px;padding:28px clamp(16px,3vw,54px);max-width:1750px}header,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1px}h2{font-size:17px;margin-bottom:14px}p,small,label{color:#655d59}small{font-size:12px}header{margin-bottom:18px}.grid,.cards,.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.fields{grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));align-items:end}label input,label select{display:block;width:100%;margin-top:4px}article,.card{background:white;padding:20px;border:1px solid #e3e6e6;border-radius:16px;min-width:0;overflow-wrap:anywhere;box-shadow:0 3px 8px #a9141904}.card{display:grid;gap:6px;text-align:left;align-content:start}.card:first-child{background:#c21c22;color:white}.card:first-child small{color:#fff3ec}.card strong{font-size:clamp(19px,1.65vw,29px);letter-spacing:-.8px}.neg{color:#bd2436}.card:first-child .neg{color:#fff3bd}.ok{color:#08765e}.warn{background:#fff2d2;border-left:4px solid #efa923;padding:14px;border-radius:8px;margin:12px 0;color:#60471f}article+article{margin-top:14px}.grid article{margin:0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px;text-align:right}td,th{padding:12px 9px;border-bottom:1px solid #eaecec}th{background:#f6f8f8;color:#655d59}td:first-child,th:first-child{text-align:left}tr:hover{background:#fffaec}.bar{height:7px;background:#eef1f2;border-radius:6px;margin:5px 0 15px;overflow:hidden}.bar i{display:block;background:#148874;height:100%}.chart{display:flex;min-width:100%;gap:7px;padding:16px 0}.day{min-width:55px;flex:1;text-align:center}.plot{height:146px;position:relative;background:linear-gradient(transparent 49%,#c8bfbc 49%,#c8bfbc 50%,transparent 50%)}.plot i{position:absolute;width:22%;border-radius:3px}.day:hover{background:#fff3f1}footer{margin:18px 0;color:#655d59}#status{font-size:13px}#range[hidden]{display:none}#status.error{color:#ba2233}
+*{box-sizing:border-box}body{margin:0;background:#f5f5f2;color:#252120;font:14px/1.45 system-ui;font-variant-numeric:tabular-nums}aside{position:fixed;width:226px;inset:0 auto 0 0;background:#a91419;color:white;padding:24px 14px;overflow:auto}aside strong{font-size:22px;letter-spacing:-1px}aside b{color:#ffd347}aside small{display:block;color:#ffe6dc;margin:18px 12px 7px;text-transform:uppercase;letter-spacing:1.4px}button,select,input{font:inherit;max-width:100%;min-width:0;border:1px solid #d8dfe1;border-radius:10px;padding:10px;background:white;color:inherit}button,select{cursor:pointer}button:hover{border-color:#c12c33}button.on,.main{background:#d12226;color:white;border-color:transparent;font-weight:650}nav button{display:block;background:none;border:0;text-align:left;color:#ffffff;width:100%;padding:9px 12px}nav button:hover{background:#890f14}nav .on{background:#fff1cb;color:#362e16}main{margin-left:226px;padding:28px clamp(16px,3vw,54px);max-width:1750px}header,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1px}h2{font-size:17px;margin-bottom:14px}p,small,label{color:#655d59}small{font-size:12px}header{margin-bottom:18px}.grid,.cards,.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.fields{grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));align-items:end}label input,label select{display:block;width:100%;margin-top:4px}article,.card{background:white;padding:20px;border:1px solid #e3e6e6;border-radius:16px;min-width:0;overflow-wrap:anywhere;box-shadow:0 3px 8px #a9141904}.card{display:grid;gap:6px;text-align:left;align-content:start}.card{border:1px solid #d1222680;background:white;color:#252120}.card:hover{border-color:#d12226}button.card:focus-visible{outline:2px solid #a91419;outline-offset:3px}.card strong{font-size:clamp(19px,1.65vw,29px);letter-spacing:-.8px}.neg{color:#bd2436}.ok{color:#08765e}.warn{background:#fff2d2;border-left:4px solid #efa923;padding:14px;border-radius:8px;margin:12px 0;color:#60471f}article+article{margin-top:14px}.grid article{margin:0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px;text-align:right}td,th{padding:12px 9px;border-bottom:1px solid #eaecec}th{background:#f6f8f8;color:#655d59}td:first-child,th:first-child{text-align:left}tr:hover{background:#fffaec}.bar{height:7px;background:#eef1f2;border-radius:6px;margin:5px 0 15px;overflow:hidden}.bar i{display:block;background:#148874;height:100%}.chart{display:flex;min-width:100%;gap:7px;padding:16px 0}.day{min-width:55px;flex:1;text-align:center}.plot{height:146px;position:relative;background:linear-gradient(transparent 49%,#c8bfbc 49%,#c8bfbc 50%,transparent 50%)}.plot i{position:absolute;width:22%;border-radius:3px}.day:hover{background:#fff3f1}footer{margin:18px 0;color:#655d59}#status{font-size:13px}#range[hidden]{display:none}#status.error{color:#ba2233}
 @media(max-width:1150px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){aside{position:static;width:auto;padding:12px}nav{display:flex;overflow:auto;gap:6px;margin-top:10px}nav small{display:none}nav button{white-space:nowrap;width:auto}main{margin:0;padding:15px}.grid{grid-template-columns:1fr}.card,article{padding:14px}.cards{gap:8px}.row{justify-content:flex-start}.card strong{font-size:18px}}
 @media print{aside,header button,form,.actions{display:none}main{margin:0;padding:0}.scroll{overflow:visible}article{break-inside:avoid}}
@@ -8,12 +8,12 @@
 <aside><strong> <b>✚</b> É o Bicho!</strong><nav id="nav"></nav></aside>
 <main><header><div><p>GESTÃO • 3.0</p><h1 id="title"></h1><div id="status">Consultando planilha…</div></div><div class="row"><select id="period" aria-label="Período"><option value="month">Mês até hoje</option><option value="today">Hoje</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="prev">Mês anterior</option><option value="all">Todo o histórico</option><option value="custom">Personalizado</option></select><button id="reload" class="main">↻ Atualizar</button></div></header>
 <form class="row" hidden id="range"><input type="date" required id="start"> até <input type="date" required id="end"><button>Aplicar</button></form>
-<div id="content"></div><footer>É o Bicho! · Valores gerenciais em reais. Vendas líquidas de descontos e taxas não indicam liquidação bancária.</footer></main>
+<div id="content"></div><footer>É o Bicho! · Valores gerenciais em reais. As vendas líquidas já consideram as taxas de cartão. Confira as liquidações no extrato.</footer></main>
 <script>
 const DEFAULT_API='https://script.google.com/macros/s/AKfycbyE515TzeAqEx17i_N2rycBwSWMEJuRSDVQ2ycLuhdKo3xmlgxwAYFxhv0YPKvq4mT-0g/exec';
 const $=id=>document.getElementById(id), money=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 function jsonp(url,action='app'){return new Promise((resolve,reject)=>{const cb='ebDash_'+Date.now()+'_'+Math.random().toString(36).slice(2),sc=document.createElement('script'),timer=setTimeout(()=>done(new Error('Tempo limite ao consultar o Sheets')),15000);function done(e,d){clearTimeout(timer);delete window[cb];sc.remove();e?reject(e):resolve(d)}window[cb]=d=>done(null,d);sc.onerror=()=>done(new Error('Falha ao consultar o Apps Script'));sc.src=`${url}?action=${action}&callback=${cb}&_=${Date.now()}`;document.head.appendChild(sc)})}
-const pages={'Gestão':{home:'Visão geral',mov:'Movimentações',rev:'Receitas',exp:'Despesas',owner:'Pró-labore e retiradas'},'Planejamento':{cash:'Fluxo e compromissos',dre:'DRE e cenários',budget:'Orçamento'},'Operação':{services:'Serviços e custos',clients:'Clientes e pets',agenda:'Agenda',stock:'Estoque e compras'},'Estratégia':{social:'Impacto e cultura',ideas:'Inovação',settings:'Configurações'}}
+const pages={'Gestão':{home:'Visão geral',mov:'Movimentações',rev:'Receitas',exp:'Despesas',owner:'Retirada do proprietário'},'Planejamento':{cash:'Fluxo e compromissos',dre:'DRE automática',scenarios:'Simulador de cenários',budget:'Orçamento'},'Operação':{services:'Serviços e custos',clients:'Clientes e pets',agenda:'Agenda',stock:'Estoque e compras'},'Estratégia':{social:'Impacto e cultura',ideas:'Inovação',settings:'Configurações'}}
 const titles=Object.assign({},...Object.values(pages))
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const n=x=>Number.isFinite(+x)?+x:0,sum=(a,f)=>a.reduce((v,x)=>v+n(f(x)),0),net=x=>n(x.valorLiquido),qty=x=>n(x.quantidade)||1
@@ -27,7 +27,7 @@ function expenseKind(row){
   for(const field of [row.tipo,row.tipoMovimento,row.categoria]){
     const key=String(field??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase().replace(/\s+/g,' ')
     if(['RETIRADA','RETIRADA DO PROPRIETARIO'].includes(key))return 'Retirada do proprietário'
-    if(/^PRO[ -]?LABORE$/.test(key))return 'Pró-labore'
+    if(/^PRO[ -]?LABORE$/.test(key))return 'Retirada do proprietário'
   }
   return 'Despesa'
 }
@@ -81,6 +81,66 @@ return form(id,schema,{},'Adicionar')+table('Nº|'+Object.values(schema).map(x=>
 }
 const schemas={agenda:{day:'Data|date',time:'Hora|time',ref:'Código do pet|text',kind:'Serviço|text',mins:'Minutos',status:'Situação|Agendado,Realizado,Falta,Cancelado,Retorno'},stock:{item:'Produto|text',supplier:'Fornecedor|text',count:'Saldo',min:'Mínimo',price:'Custo unitário',expiry:'Validade|date'},social:{day:'Data|date',kind:'Ação|Social,Educação,Retorno,Orçamento',count:'Participantes',done:'Conclusões',sub:'Subsídio R$',note:'Barreira ou aprendizado|text'},ideas:{name:'Experimento|text',owner:'Responsável|text',date:'Revisão|date',metric:'Indicador e meta|text',cost:'Custo',gain:'Benefício R$',status:'Etapa|Teste,Ampliar,Ajustar,Encerrar'},flows:{date:'Data prevista|date',kind:'Tipo|Receber,Pagar',item:'Referência|text',value:'Valor'},budget:{month:'Mês|month',category:'Categoria|text',value:'Orçado'},costs:{item:'Serviço|text',cost:'Custo variável por unidade',mins:'Minutos por unidade'}}
 
+// Usa o mês escrito na planilha sem conversão para o fuso do navegador.
+function competence(row){
+  const raw=String(row.competencia||'').trim()
+  let m=raw.match(/^(\d{4})-(0[1-9]|1[0-2])(?:$|-)/)
+  if(m)return m[1]+'-'+m[2]
+  m=raw.match(/^(?:\d{2}\/)?(0[1-9]|1[0-2])\/(\d{4})$/)
+  if(m)return m[2]+'-'+m[1]
+  m=raw.match(/^[A-Za-z]{3} ([A-Za-z]{3}) \d{1,2} (\d{4})/)
+  if(m){
+    const index='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ').indexOf(m[1])
+    if(index>=0)return m[2]+'-'+String(index+1).padStart(2,'0')
+  }
+  return row.data.slice(0,7)
+}
+const fixedCategories=['Aluguel','Funcionário','Encargos','Contador','Internet e telefone','Benefícios']
+const fixedCost=x=>fixedCategories.includes(x.categoria)||String(x.recorrente).trim().toLowerCase()==='sim'
+const booked=x=>n([x.valorPrevisto,x.valor,x.valorPago].find(v=>n(v)>0)??x.valorPago??x.valor)
+function statement(sales,entries){
+  const business=entries.filter(x=>type(x)==='Despesa')
+  const fixed=business.filter(fixedCost),other=business.filter(x=>!fixedCost(x))
+  const revenue=sum(sales,net),fees=sum(sales,x=>x.taxaCartaoValor),discount=sum(sales,x=>x.desconto)
+  const gross=sales.every(x=>String(x.valorBruto??'').trim())?sum(sales,x=>x.valorBruto):null
+  const stable=sum(fixed,booked),remaining=sum(other,booked)
+  const owner=sum(entries.filter(x=>type(x)==='Retirada do proprietário'),booked)
+  const beforeOwner=revenue-stable-remaining,result=beforeOwner-owner
+  return {revenue,fees,discount,gross,stable,remaining,owner,beforeOwner,result,fixed,other}
+}
+function renderDre(sales,entries,start,end){
+  const a=start.slice(0,7),b=end.slice(0,7),inRange=k=>k>=a&&k<=b
+  const label=k=>k.split('-').reverse().join('/')
+  const byMonth=x=>x.data.slice(0,7)
+  const sold=sales.filter(x=>inRange(byMonth(x))),acc=entries.filter(x=>inRange(competence(x)))
+  const d=statement(sold,acc)
+  const months=[...new Set([...sold.map(byMonth),...acc.map(competence)])].sort()
+  const period=a===b?label(a):label(a)+' a '+label(b)
+  let html='<p>Competência mensal • '+esc(period)+' · Inclui todos os registros dos meses selecionados, mesmo em filtros de poucos dias.</p>'
+  if(!months.length)return html+warn('Nenhum lançamento nesta competência.')
+  const lines=[
+    ['Vendas brutas',d.gross==null?'—':money(d.gross)],
+    ['(−) Taxas de cartão',money(d.fees)],
+    ...(d.discount?[['(−) Descontos registrados na planilha',money(d.discount)]]:[]),
+    ['Vendas líquidas',money(d.revenue)],
+    ['(−) Custos fixos e recorrentes',money(d.stable)],
+    ['(−) Demais despesas operacionais',money(d.remaining)],
+    ['Resultado antes da retirada',money(d.beforeOwner)],
+    ['(−) Retirada do proprietário • pró-labore',money(d.owner)],
+    ['Resultado gerencial',money(d.result)]
+  ]
+  html+=cards(['Vendas líquidas',money(d.revenue)],['Custos e despesas',money(d.stable+d.remaining),'Sem a retirada'],['Retirada do proprietário',money(d.owner),'Pró-labore gerencial'],['Resultado gerencial',money(d.result),d.revenue?pct(d.result,d.revenue)+' das vendas líquidas':'Sem vendas líquidas'])
+  if(d.gross!=null&&Math.abs(d.gross-d.fees-d.discount-d.revenue)>.015)html+=warn('O bruto e as deduções não conferem com o líquido. O resultado usa o líquido registrado.')
+  const breakdown=(rows)=>table('Categoria|Valor',[...group(rows,x=>x.categoria)].map(([k,g])=>[k,money(sum(g,booked))]))
+  html+=box('Demonstração do resultado',table('Conta|Valor',lines)+'<p>Atualização automática pela planilha. As taxas já estão no líquido. A retirada remunera o proprietário e entra uma única vez.</p>')
+  html+=grid(box('Custos fixos e recorrentes',breakdown(d.fixed)),box('Demais despesas operacionais',breakdown(d.other)))
+  if(months.length>1)html+=box('Evolução mensal',table('Mês|Líquido|Fixos|Outras despesas|Retirada|Resultado',months.map(k=>{
+    const m=statement(sold.filter(x=>byMonth(x)===k),acc.filter(x=>competence(x)===k))
+    return [label(k),...[m.revenue,m.stable,m.remaining,m.owner,m.result].map(money)]
+  })))
+  html+=box('Critérios de cálculo','<p>Fixos incluem aluguel, funcionário, encargos, contador, internet e telefone, benefícios e despesas marcadas como recorrentes. Usamos valores lançados, inclusive pendentes, sem repetir automaticamente valores de meses anteriores. Na falta de competência válida, usamos o mês do lançamento. Meses em andamento têm resultado parcial.</p>')
+  return html
+}
 function render(){
 $('title').textContent=titles[page];document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.page===page))
 let out=$('content')
@@ -91,10 +151,10 @@ $('backup').onclick=()=>download(JSON.stringify(db),'planejamento.json')
 $('restore').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!d||typeof d!=='object'||Array.isArray(d)||Object.keys(d).some(k=>Object.hasOwn(schemas,k)?!Array.isArray(d[k])||d[k].some(r=>!r||typeof r!=='object'):!['plan','model'].includes(k)))throw Error();if(confirm('Substituir o planejamento local pelo backup?')){db=d;save()}}catch{alert('Backup inválido')}};return}
 if(!ready){out.innerHTML=warn('Aguardando dados da planilha. Nenhum valor foi estimado.');return}
 setDates()
-let keep=x=>x.data>=from&&x.data<=to,s=all.filter(keep).map(x=>({...x,sale:true})),e=expenses.filter(keep),op=e.filter(x=>type(x)==='Despesa'),w=e.filter(x=>type(x)==='Retirada do proprietário'),pr=e.filter(x=>type(x)==='Pró-labore')
+let keep=x=>x.data>=from&&x.data<=to,s=all.filter(keep).map(x=>({...x,sale:true})),e=expenses.filter(keep),op=e.filter(x=>type(x)==='Despesa'),w=e.filter(x=>type(x)==='Retirada do proprietário')
 let numDays=Math.round((Date.parse(to)-Date.parse(from))/86400000)+1,prev=shift(from,-numDays)
 before=all.filter(x=>x.data>=prev&&x.data<from)
-let rev=sum(s,net),cost=sum(op,paid),draw=sum(w,paid),pro=sum(pr,paid),total=sum(e,paid),v=visits(s),old=sum(before,net),ov=visits(before).length,ticket=v.length?rev/v.length:0,oldTicket=ov?old/ov:0
+let rev=sum(s,net),cost=sum(op,paid),draw=sum(w,paid),feesPaid=sum(s,x=>x.taxaCartaoValor),total=sum(e,paid),v=visits(s),old=sum(before,net),ov=visits(before).length,ticket=v.length?rev/v.length:0,oldTicket=ov?old/ov:0
 let pending=expenses.filter(x=>due(x)>0),over=pending.filter(x=>x.vencimento&&date(x.vencimento)<today),month=today.slice(0,7),goal=n(cfg.monthlyGoal),monthRev=sum(all.filter(x=>x.data.startsWith(month)&&x.data<=today),net),week=shift(today,-((new Date().getDay()+6)%7)),used=sum(expenses.filter(x=>x.data>=week&&x.data<=today&&type(x)==='Retirada do proprietário'),paid)
 let key=x=>x.servico||x.categoria,byPay=x=>x.formaPagamento,category=x=>x.categoria,client=x=>String(x.clienteId||x.cliente||'').trim().toLowerCase(),people=group(v.filter(client),client),first=new Map()
 for(let x of all.filter(client))if(!first.has(client(x))||first.get(client(x))>x.data)first.set(client(x),x.data)
@@ -102,9 +162,9 @@ let fresh=[...people.keys()].filter(k=>first.get(k)>=from).length,missing=v.filt
 let historical=$('period').value!=='all'&&before.length,change=historical?pct(rev-old,old)+' vs. '+br(prev)+' a '+br(shift(from,-1)):'Sem base comparável'
 let html='<p>'+br(from)+' — '+br(to)+'</p>',detail=true
 list=[...s,...e]
-const salesCard=['Vendas líquidas',money(rev),change,'rev'],visitCard=['Atendimentos / vendas',v.length,'Ticket '+(v.length?money(ticket):'—'),'clients'],opCard=['Despesas operacionais',money(cost),'Pagas · sem retiradas e pró-labore','exp'],dueCard=['Em aberto hoje',money(sum(pending,due)),over.length+' vencidas · todo o histórico','cash']
+const salesCard=['Vendas líquidas',money(rev),change,'rev'],visitCard=['Atendimentos / vendas',v.length,'Ticket '+(v.length?money(ticket):'—'),'clients'],opCard=['Despesas operacionais',money(cost),'Pagas · sem retiradas','exp'],dueCard=['Em aberto hoje',money(sum(pending,due)),over.length+' vencidas · todo o histórico','cash']
 const summary=()=>box('Vendas e pagamentos',plot(s,e))
-const owner=x=>[...pr,...w].includes(x)
+const owner=x=>type(x)==='Retirada do proprietário'
 if(page==='home'){
 let limit=n(cfg.withdrawLimit),reserve=n(cfg.reservePct)
 html+=cards(salesCard,visitCard,opCard,dueCard)+grid(summary(),box('Prioridades',[
@@ -113,13 +173,13 @@ rev<total?warn('Pagamentos superam as vendas líquidas em '+money(total-rev)):''
 missing?warn(missing+' atendimentos com nota a revisar.'):'',
 limit&&used>limit?warn('Limite semanal excedido em '+money(used-limit)):'',
 goal?'<h3>Meta do mês atual · '+pct(monthRev,goal)+'</h3>'+money(monthRev)+' de '+money(goal)+'<div class="bar"><i style="width:'+Math.min(100,100*monthRev/goal)+'%"></i></div>':'<p>Defina a meta mensal no aplicativo.</p>',
-reserve?'<p>Meta de reserva '+reserve+'% · diferença sobre vendas no período '+pct(rev-total,rev)+'</p>':''].join('')))+cards(['Vendas menos pagamentos',money(rev-total),'Não é saldo bancário'],['Pró-labore',money(pro),'Pago','owner'],['Retirada do proprietário',money(draw),total?pct(draw,total)+' das saídas pagas ('+money(total)+')':'Sem saídas pagas','owner'],['Pagamentos / vendas',pct(total,rev),'Inclui retiradas'])+grid(box('Vendas por serviço',bars(s,key)),box('Despesas operacionais',bars(op,category,paid)))
+reserve?'<p>Meta de reserva '+reserve+'% · diferença sobre vendas no período '+pct(rev-total,rev)+'</p>':''].join('')))+cards(['Vendas menos pagamentos',money(rev-total),'Não é saldo bancário'],['Taxas de cartão',money(feesPaid),'Já deduzidas das vendas','rev'],['Retirada do proprietário',money(draw),total?pct(draw,total)+' das saídas pagas ('+money(total)+')':'Sem saídas pagas','owner'],['Pagamentos / vendas',pct(total,rev),'Inclui retiradas'])+grid(box('Vendas por serviço',bars(s,key)),box('Despesas operacionais',bars(op,category,paid)))
 }else if(page==='rev'){
 list=s
 let gross=sum(s,x=>x.valorBruto),has=s.length&&s.every(x=>x.valorBruto!=null&&x.valorBruto!=='')
 let discount=sum(s,x=>x.desconto),fees=sum(s,x=>x.taxaCartaoValor)
 let reconciled=has&&Math.abs(gross-discount-fees-rev)<0.02
-html+=cards(salesCard,visitCard,['Bruto por item',has?money(gross):'—'],['Descontos + taxas',has?money(gross-rev):'—','Diferença bruto − líquido'])+(reconciled?box('Do bruto ao líquido',table('Vendas|Valor',[['Bruto',money(gross)],['Descontos',money(discount)],['Taxas de cartão',money(fees)],['Líquido',money(rev)]])):warn('Confira o rateio de descontos e taxas antes de utilizar o detalhamento.'))+grid(box('Meios de pagamento',bars(s,byPay)),box('Composição da variação',historical&&v.length?table('Componente|Efeito',[['Volume',money((v.length-ov)*oldTicket)],['Ticket e mix',money(v.length*(ticket-oldTicket))],['Total',money(rev-old)]]):'Sem períodos comparáveis.'))+grid(box('Dia da semana',bars(s,x=>new Date(x.data+'T12:00').toLocaleDateString('pt-BR',{weekday:'long'}))),box('Documentação fiscal',bars(s,x=>x.notaFiscal||'Revisar')))+box('Vendas por mês',bars(s,x=>x.data.slice(0,7)))
+html+=cards(salesCard,visitCard,['Bruto por item',has?money(gross):'—'],['Taxas de cartão',money(fees),'Débito e crédito'])+(reconciled?box('Do bruto ao líquido',table('Vendas|Valor',[['Bruto',money(gross)],...(discount?[['Descontos registrados',money(discount)]]:[]),['Taxas de cartão',money(fees)],['Líquido',money(rev)]])):warn('Confira o rateio de descontos e taxas antes de utilizar o detalhamento.'))+grid(box('Meios de pagamento',bars(s,byPay)),box('Composição da variação',historical&&v.length?table('Componente|Efeito',[['Volume',money((v.length-ov)*oldTicket)],['Ticket e mix',money(v.length*(ticket-oldTicket))],['Total',money(rev-old)]]):'Sem períodos comparáveis.'))+grid(box('Dia da semana',bars(s,x=>new Date(x.data+'T12:00').toLocaleDateString('pt-BR',{weekday:'long'}))),box('Documentação fiscal',bars(s,x=>x.notaFiscal||'Revisar')))+box('Vendas por mês',bars(s,x=>x.data.slice(0,7)))
 let heat=Array.from({length:7},()=>[0,0,0,0]),unknown=0
 for(let x of v){let h=String(x.hora||'').match(/^(\d{1,2}):/),day=new Date(x.data+'T12:00').getDay();if(!h||isNaN(day)){unknown++;continue}heat[day][h[1]<9?0:h[1]<12?1:h[1]<16?2:3]++}
 let max=Math.max(1,...heat.flat())
@@ -128,7 +188,7 @@ html+=box('Demanda por faixa horária','<div class="scroll"><table><tr><th>Dia</
 list=op;let running=0
 html+=cards(opCard,['Pendente no período',money(sum(op,due))],['Fornecedores',new Set(op.map(x=>x.fornecedor).filter(Boolean)).size],['Peso nas vendas',pct(cost,rev)])+grid(box('Despesas por categoria',bars(op,category,paid)),box('Fornecedores',bars(op,x=>x.fornecedor,paid)))+box('Curva ABC • pagamentos',table('Categoria|Pago|Acumulado|Classe',[...group(op,category)].map(([k,a])=>[k,sum(a,paid)]).sort((a,b)=>b[1]-a[1]).map(([k,b])=>{let c=running;running+=b;return [k,money(b),pct(running,cost),c<cost*.8?'A':c<cost*.95?'B':'C']})))
 }else if(page==='owner'){
-list=e.filter(owner);html+=cards(['Retirada do proprietário',money(draw),[total?pct(draw,total)+' das saídas pagas':'',rev?pct(draw,rev)+' das vendas':''].filter(Boolean).join(' · ')],['Pró-labore',money(pro)],['Retirado nesta semana',money(used)],['Limite semanal',n(cfg.withdrawLimit)?money(cfg.withdrawLimit):'Sem limite'])+box('Remuneração e retiradas por mês',bars(list,x=>x.data.slice(0,7)+' · '+type(x),paid))
+list=e.filter(owner);html+=cards(['Retirada do proprietário',money(draw),[total?pct(draw,total)+' das saídas pagas':'',rev?pct(draw,rev)+' das vendas':''].filter(Boolean).join(' · ')],['Retiradas pagas',w.filter(x=>paid(x)>0).length,'Quantidade no período'],['Retirado nesta semana',money(used)],['Limite semanal',n(cfg.withdrawLimit)?money(cfg.withdrawLimit):'Sem limite'])+box('Retiradas por mês • pró-labore gerencial',bars(list,x=>x.data.slice(0,7)+' · '+type(x),paid))
 }else if(page==='clients'){
 list=s;html+=cards(['Tutores identificados',people.size],['Primeira compra no período',fresh,'No histórico disponível'],['Já atendidos antes',people.size-fresh],['Cobertura de tutor',pct(sum([...people.values()],x=>x.length),v.length)])+box('Relacionamento por tutor','<p>Na ausência de ID, o agrupamento usa o nome. Homônimos podem se misturar.</p>'+table('Tutor|Pets|Visitas|Última visita|Vendas|Ticket',[...people].map(([k,g])=>{let a=s.filter(x=>client(x)===k),r=sum(a,net);return [g[0].cliente,[...new Set(a.map(x=>x.pet).filter(Boolean))].join(', '),g.length,br(g.map(x=>x.data).sort().at(-1)),money(r),money(r/g.length)]})))
 let cohort=[...group([...people.keys()],k=>first.get(k).slice(0,7))].sort(([a],[b])=>a.localeCompare(b))
@@ -147,14 +207,11 @@ html+=box('Simulação de caixa • 13 semanas a partir de hoje',local+'Informe 
 if(page==='cash')html+=box('Contas a pagar • planilha completa',table('Vencimento|Fornecedor|Descrição|Aberto',pending.map(x=>[br(x.vencimento)||'Sem data',x.fornecedor,x.descricao||x.categoria,money(due(x))])))+box('Recebíveis e compromissos adicionais',ledger('flows',schemas.flows))
 }
 if(page==='dre'){
+  html=renderDre(all,expenses,from,to)
+}
+if(page==='scenarios'){
 let m=db.model
-let startMonth=from.slice(0,7),endMonth=to.slice(0,7)
-let competence=x=>String(x.competencia||x.data).slice(0,7)
-let acc=expenses.filter(x=>competence(x)>=startMonth&&competence(x)<=endMonth),full=all.filter(x=>x.data.slice(0,7)>=startMonth&&x.data.slice(0,7)<=endMonth)
-let amount=x=>n(x.valorPrevisto||x.valor||x.valorPago),revenue=sum(full,net),oper=sum(acc.filter(x=>type(x)==='Despesa'),amount),rem=sum(acc.filter(x=>type(x)==='Pró-labore'),amount)
-html+=box('Resultado preliminar por competência • '+startMonth+' a '+endMonth,'<p>Meses inteiros abrangidos pelo filtro. Inclui contas pendentes. Sem competência, usa o mês do lançamento. Compras ainda não consumidas, investimentos e impostos precisam de revisão antes do fechamento.</p>'+table('Componente|Valor',[['Vendas após descontos e taxas',money(revenue)],['Despesas registradas',money(oper)],['Pró-labore',money(rem)],['Resultado gerencial preliminar',money(revenue-oper-rem)],['Retiradas fora do resultado',money(sum(acc.filter(x=>type(x)==='Retirada do proprietário'),amount))]]))
-
-html+=box('DRE gerencial simulada',local+'Base de vendas após taxas e descontos. Informe custos variáveis adicionais e fixos do período, incluindo pró-labore. Não some novamente despesas já incluídas nas premissas.'+form('model',{variable:'Variáveis (%)',fixed:'Fixos (R$)',volume:'Volume (base 100)',price:'Preço (base 100)',unit:'Custo unitário (base 100)',fixedIndex:'Fixos (base 100)',investment:'Investimento (R$)'},m||{volume:100,price:100,unit:100,fixedIndex:100,investment:0}))
+html+=box('Cenário hipotético • não altera a DRE',local+'Base de vendas após taxas e descontos. Informe custos variáveis adicionais e fixos do período, incluindo pró-labore. Não some novamente despesas já incluídas nas premissas.'+form('model',{variable:'Variáveis (%)',fixed:'Fixos (R$)',volume:'Volume (base 100)',price:'Preço (base 100)',unit:'Custo unitário (base 100)',fixedIndex:'Fixos (base 100)',investment:'Investimento (R$)'},m||{volume:100,price:100,unit:100,fixedIndex:100,investment:0}))
 if(m){let a=rev*m.variable/100,b=rev*m.volume*m.price/10000,c=a*m.volume*m.unit/10000,d=m.fixed*m.fixedIndex/100,base=rev-a-m.fixed,r=b-c-d,be=b>c?d*b/(b-c):null
 html+=box('Resultado e ponto de equilíbrio',table('Conta|Base|Cenário',[['Vendas',money(rev),money(b)],['Variáveis',money(a),money(c)],['Contribuição',money(rev-a),money(b-c)],['Fixos',money(m.fixed),money(d)],['Resultado',money(base),money(r)]]))+cards(['Ponto de equilíbrio',be===null?'—':money(be)],['Margem de segurança',be===null?'—':pct(b-be,b)],['Retorno incremental',pct(r-base,n(m.investment))],['Payback simples',r>base&&+m.investment?(m.investment/(r-base)).toFixed(1)+' períodos':'—'])}
 }
