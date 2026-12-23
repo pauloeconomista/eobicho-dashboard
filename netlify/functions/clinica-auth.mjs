@@ -147,7 +147,11 @@ export default async function handler(request) {
       }
       return reply(502, {error: 'O Apps Script não confirmou a operação.'});
     }
-    return reply(200, {value: result.value});
+    const renew = session.expiresAt - Date.now() < (days30 - 86400) * 1000;
+    const cookies = renew ? [encode(sessionCookie, {
+      refresh: token.refresh_token || session.refresh, expiresAt: Date.now() + days30 * 1000
+    }, days30)] : [];
+    return reply(200, {value: result.value}, {cookies});
   } catch {
     return reply(502, {error: 'A comunicação com o Google falhou.'});
   }
