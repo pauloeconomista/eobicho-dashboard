@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR">
-<script>if (new URLSearchParams(location.search).get('backup-local') !== '1') location.replace("https://script.google.com/macros/s/AKfycbxUax8PpIcVUrC-i5GsV6TV_Dcaaw1VGaIjETwFSHctpTIDQe88HkE7eXW47p3tipc/exec?pagina=painel");</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>É o Bicho! · Gestão 3.0</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>É o Bicho! · Gestão 3.0</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f5f2;color:#252120;font:14px/1.45 system-ui;font-variant-numeric:tabular-nums}aside{position:fixed;width:226px;inset:0 auto 0 0;background:#a91419;color:white;padding:24px 14px;overflow:auto}aside strong{font-size:22px;letter-spacing:-1px}aside b{color:#ffd347}aside small{display:block;color:#ffe6dc;margin:18px 12px 7px;text-transform:uppercase;letter-spacing:1.4px}button,select,input{font:inherit;max-width:100%;min-width:0;border:1px solid #d8dfe1;border-radius:10px;padding:10px;background:white;color:inherit}button,select{cursor:pointer}button:hover{border-color:#c12c33}button.on,.main{background:#d12226;color:white;border-color:transparent;font-weight:650}nav button{display:block;background:none;border:0;text-align:left;color:#ffffff;width:100%;padding:9px 12px}nav button:hover{background:#890f14}nav .on{background:#fff1cb;color:#362e16}main{margin-left:226px;padding:28px clamp(16px,3vw,54px);max-width:1750px}header,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1px}h2{font-size:17px;margin-bottom:14px}p,small,label{color:#655d59}small{font-size:12px}header{margin-bottom:18px}.grid,.cards,.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.fields{grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));align-items:end}label input,label select{display:block;width:100%;margin-top:4px}article,.card{background:white;padding:20px;border:1px solid #e3e6e6;border-radius:16px;min-width:0;overflow-wrap:anywhere;box-shadow:0 3px 8px #a9141904}.card{display:grid;gap:6px;text-align:left;align-content:start}.card{border:1px solid #d1222680;background:white;color:#252120}.card:hover{border-color:#d12226}button.card:focus-visible{outline:2px solid #a91419;outline-offset:3px}.card strong{font-size:clamp(19px,1.65vw,29px);letter-spacing:-.8px}.neg{color:#bd2436}.ok{color:#08765e}.warn{background:#fff2d2;border-left:4px solid #efa923;padding:14px;border-radius:8px;margin:12px 0;color:#60471f}article+article{margin-top:14px}.grid article{margin:0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px;text-align:right}td,th{padding:12px 9px;border-bottom:1px solid #eaecec}th{background:#f6f8f8;color:#655d59}td:first-child,th:first-child{text-align:left}tr:hover{background:#fffaec}.bar{height:7px;background:#eef1f2;border-radius:6px;margin:5px 0 15px;overflow:hidden}.bar i{display:block;background:#148874;height:100%}.chart{display:flex;min-width:100%;gap:7px;padding:16px 0}.day{min-width:55px;flex:1;text-align:center}.plot{height:146px;position:relative;background:linear-gradient(transparent 49%,#c8bfbc 49%,#c8bfbc 50%,transparent 50%)}.plot i{position:absolute;width:22%;border-radius:3px}.day:hover{background:#fff3f1}footer{margin:18px 0;color:#655d59}#status{font-size:13px}#range[hidden]{display:none}#status.error{color:#ba2233}
 .trend{width:100%;height:200px;display:block;touch-action:pan-y;cursor:crosshair;margin:8px 0}
@@ -19,10 +19,99 @@
 <main><header><div><p>GESTÃO • 3.0</p><h1 id="title"></h1><div id="status">Consultando planilha…</div></div><div class="row"><select id="period" aria-label="Período"><option value="month">Mês até hoje</option><option value="today">Hoje</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="prev">Mês anterior</option><option value="all">Todo o histórico</option><option value="custom">Personalizado</option></select><button id="reload" class="main">↻ Atualizar</button></div></header>
 <form class="row" hidden id="range"><input type="date" required id="start"> até <input type="date" required id="end"><button>Aplicar</button></form>
 <div id="content"></div><footer>É o Bicho! · Valores gerenciais em reais. As vendas líquidas já consideram as taxas de cartão. Confira as liquidações no extrato.</footer></main>
-<script>
-const DEFAULT_API='https://script.google.com/macros/s/AKfycbyE515TzeAqEx17i_N2rycBwSWMEJuRSDVQ2ycLuhdKo3xmlgxwAYFxhv0YPKvq4mT-0g/exec';
+<script defer src="https://accounts.google.com/gsi/client"></script>
+<script>function configurarLoginClinica({clientId, scopes, deployment, homologacao = true}) {
+  const endpoint = 'https://script.googleapis.com/v1/scripts/' + deployment + ':run';
+  const dialog = document.createElement('dialog');
+  const title = document.createElement('h2');
+  const status = document.createElement('p');
+  const button = document.createElement('button');
+  title.textContent = homologacao ? 'É o Bicho · Homologação' : 'É o Bicho';
+  status.textContent = 'Entre com uma conta Google autorizada.';
+  status.setAttribute('role', 'status');
+  button.textContent = 'Continuar com o Google';
+  button.type = 'button';
+  dialog.append(title, status, button);
+  document.body.append(dialog);
+  dialog.addEventListener('cancel', event => event.preventDefault());
+  dialog.showModal();
+
+  let session = null;
+  let concluirLogin;
+  const login = new Promise(resolve => { concluirLogin = resolve; });
+
+  async function chamar(token, acao, payload) {
+    const parameters = payload === undefined ? [acao] : [acao, payload];
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'},
+      body: JSON.stringify({function: 'executarClinica', parameters})
+    });
+    const operation = await response.json();
+    if (!response.ok || operation.error || !operation.done || !operation.response) {
+      throw new Error(operation.error?.details?.[0]?.errorMessage ||
+        operation.error?.message || 'O Google não confirmou a operação.');
+    }
+    return operation.response.result;
+  }
+
+  function mostrarErro(error) {
+    status.textContent = error?.message || 'O login foi interrompido. Tente novamente.';
+    button.disabled = false;
+    if (!dialog.open) dialog.showModal();
+  }
+
+  button.onclick = () => {
+    const oauth = window.google?.accounts?.oauth2;
+    if (!oauth) {
+      mostrarErro(new Error('O serviço de login do Google ainda não carregou.'));
+      return;
+    }
+    button.disabled = true;
+    const client = oauth.initTokenClient({
+      client_id: clientId,
+      scope: scopes.join(' '),
+      include_granted_scopes: false,
+      error_callback: mostrarErro,
+      callback: async result => {
+        try {
+          if (!result.access_token || !oauth.hasGrantedAllScopes(result, ...scopes)) {
+            throw new Error('O Google não confirmou as permissões necessárias.');
+          }
+          const initial = await chamar(result.access_token, 'ler');
+          session = {token: result.access_token, expiresAt: Date.now() + Number(result.expires_in) * 1000};
+          concluirLogin(initial);
+          status.textContent = 'Acesso confirmado.';
+          dialog.close();
+        } catch (error) {
+          mostrarErro(error);
+        }
+      }
+    });
+    client.requestAccessToken({prompt: 'select_account'});
+  };
+
+  let firstRead = true;
+  return {
+    async executar(acao, payload) {
+      const initial = await login;
+      if (acao === 'ler' && firstRead) {
+        firstRead = false;
+        return initial;
+      }
+      if (!session || Date.now() >= session.expiresAt) {
+        mostrarErro(new Error('A sessão expirou. Entre novamente e repita a operação.'));
+        throw new Error('Sessão Google expirada.');
+      }
+      return chamar(session.token, acao, payload);
+    }
+  };
+}
+
+const loginClinica = configurarLoginClinica({"clientId":"425787063289-us90aj6lo08jm476knrbrcclsd4sbvua.apps.googleusercontent.com","scopes":["https://www.googleapis.com/auth/userinfo.email","https://www.googleapis.com/auth/spreadsheets"],"deployment":"AKfycbzVX4t0MrYkdOUb2u2fJk7WlFE-lpYO7h8GadjMok5HLl02q4Xagb-E0n8zrk8nbQ0","homologacao":false});
+
 const $=id=>document.getElementById(id), money=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-function jsonp(url,action='app'){return new Promise((resolve,reject)=>{const cb='ebDash_'+Date.now()+'_'+Math.random().toString(36).slice(2),sc=document.createElement('script'),timer=setTimeout(()=>done(new Error('Tempo limite ao consultar o Sheets')),15000);function done(e,d){clearTimeout(timer);delete window[cb];sc.remove();e?reject(e):resolve(d)}window[cb]=d=>done(null,d);sc.onerror=()=>done(new Error('Falha ao consultar o Apps Script'));sc.src=`${url}?action=${action}&callback=${cb}&_=${Date.now()}`;document.head.appendChild(sc)})}
+async function jsonp() { return JSON.parse(await loginClinica.executar('ler')); }
 const pages={'Gestão':{home:'Visão geral',mov:'Movimentações',rev:'Receitas',exp:'Despesas',owner:'Retirada do proprietário'},'Planejamento':{cash:'Fluxo e compromissos',dre:'DRE automática',scenarios:'Simulador de cenários',budget:'Orçamento'},'Operação':{services:'Serviços e custos',clients:'Clientes e pets',agenda:'Agenda',stock:'Estoque e compras'},'Estratégia':{social:'Impacto e cultura',ideas:'Inovação',settings:'Configurações'}}
 const titles=Object.assign({},...Object.values(pages))
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -58,7 +147,7 @@ else if(+p)from=shift(today,1-p)
 async function refresh(){
 if(busy)return;busy=true
 try{
-let b=await jsonp(localStorage.getItem('eb_dashboard_api')||DEFAULT_API)
+let b=await jsonp()
 if(!b.success||!Array.isArray(b.sales)||!Array.isArray(b.expenses))throw Error()
 const clean=a=>a.filter(active).map(x=>({...x,data:date(x.data)}))
 all=clean(b.sales);expenses=clean(b.expenses).map(x=>({...x,categoria:String(x.categoria).trim().toLowerCase()==='manutenção'?'Gasolina':x.categoria}))
@@ -212,8 +301,7 @@ trendObserver?.disconnect()
 $('title').textContent=titles[page];document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.page===page))
 let out=$('content')
 if(page==='settings'){
-out.innerHTML=box('Integração com Google Sheets','<form id="api" class="fields"><label>Apps Script<input required type="url" name="url" value="'+esc(localStorage.getItem('eb_dashboard_api')||DEFAULT_API)+'"></label><button>Conectar</button></form><p>Edite taxas, operador, limite de retirada, reserva e meta mensal no aplicativo.</p>')+box('Planejamento local',local+'<button id="backup">Baixar backup JSON</button> <label>Restaurar backup<input id="restore" type="file" accept=".json"></label>')
-$('api').onsubmit=e=>{e.preventDefault();let u=e.target.url.value;if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u))return alert('Confira o endereço do Apps Script.');localStorage.setItem('eb_dashboard_api',u);location.reload()}
+out.innerHTML=box('Integração com Google Sheets','<p>Conectado à planilha da clínica com sua conta Google.</p>')+box('Planejamento local',local+'<button id="backup">Baixar backup JSON</button> <label>Restaurar backup<input id="restore" type="file" accept=".json"></label>')
 $('backup').onclick=()=>download(JSON.stringify(db),'planejamento.json')
 $('restore').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!d||typeof d!=='object'||Array.isArray(d)||Object.keys(d).some(k=>Object.hasOwn(schemas,k)?!Array.isArray(d[k])||d[k].some(r=>!r||typeof r!=='object'):!['plan','model'].includes(k)))throw Error();if(confirm('Substituir o planejamento local pelo backup?')){db=d;save()}}catch{alert('Backup inválido')}};return}
 if(!ready){out.innerHTML=warn('Aguardando dados da planilha. Nenhum valor foi estimado.');return}
